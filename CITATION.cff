@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Grounded Financial RAG: evidence-highlighted question answering over SEC filings"
+type: software
+authors:
+  - family-names: Goyal
+    given-names: Yojit
+repository-code: "https://github.com/yogo8347/grounded-financial-rag"
+license: AGPL-3.0-only
+abstract: >-
+  Question answering over SEC-style filings where the language model never
+  types a number. A symbolic table engine computes every figure, an LLM only
+  selects cells, and each answer carries bounding boxes around the evidence.
+  Handles amended filings, blocks prompt injection and abstains when evidence
+  is missing.
+keywords:
+  - retrieval-augmented generation
+  - financial question answering
+  - evidence highlighting
+  - neuro-symbolic
