@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# data and generated files: filings, indexes, model replies, predictions, logs
+data/
+examples/sample_data/
+artifacts/
+logs/
+outputs/
+submission*/
+*.pdf
+*.jsonl
+*.zip
+preds*.json

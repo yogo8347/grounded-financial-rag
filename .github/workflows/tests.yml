@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Run the synthetic sample through the command line
+        run: |
+          python examples/make_sample.py
+          bash run_eval.sh --input examples/sample_data/questions.jsonl --output preds.jsonl --planner heuristic
