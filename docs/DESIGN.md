@@ -46,6 +46,33 @@ rejected.
 3. **More model "thinking".** Medium versus low effort on 23 questions gave the same 16 correct answers at about four
    times the output tokens.
 
+## Cross-model check without answers
+
+The hidden test set has no answer key, so its accuracy can't be measured. As a rough stand-in, the free-form test
+questions were answered twice, once by each of two Gemini Flash-Lite models, and the answers compared (889 questions;
+agreement means numbers within 1%, or both abstaining).
+
+| Set | Questions | Agreement |
+|---|---|---|
+| Test, first answered by 3.1, rechecked by 3.5 | 453 | 89.4% |
+| Test, first answered by 3.5, rechecked by 3.1 | 436 | 86.7% |
+| **Test, all** | **889** | **88.1%** |
+| Dev, same rule | 173 | 93.1% |
+
+How to read it:
+* Agreement is not accuracy. On dev, accuracy was only 85.7% even where the two models agreed, because both make the
+  same mistakes.
+* It is a drift signal. Agreement is about five points lower on test than on dev, so the free-form test questions are
+  probably somewhat harder, and accuracy there is probably lower than on dev.
+* Abstention rates were similar on both sides (about 7–9%), so the abstention behaviour looks stable.
+
+## An ambiguity that cannot be fixed by prompting
+
+For questions like "how much did X increase?", the answer key sometimes wants an amount and sometimes a percentage,
+with identical wording. Among 15 such dev questions, 11 wanted an amount and 4 a percentage, and the default (amount)
+was right 9 of 11 times and wrong for all 4 percentage ones. Flipping the default would score worse, so the ambiguity
+is left as a known limit.
+
 ## Remaining errors (all on the model path)
 
 1. **Wrong operand** (the largest group): right page, wrong row or definition.
