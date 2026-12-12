@@ -8,7 +8,7 @@ Thanks for taking a look. This project answers questions about financial filings
 python -m venv .venv
 .venv/Scripts/activate        # Windows; use source .venv/bin/activate elsewhere
 pip install -r requirements.txt
-pytest -q
+python -m unittest discover -s tests
 ```
 
 All tests must pass on CPU with no API key. Anything that needs a Gemini key stays behind an environment variable and is never committed.
